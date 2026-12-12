@@ -42,7 +42,7 @@ class Barang {
   }
 
   
-  Map<String, dynamic> toSupabaseMap({bool includeId = true}) {
+  Map<String, dynamic> toMap({bool includeId = true}) {
     return {
       if (includeId && idBarang != null) 'id_barang': idBarang,
       'nama_barang': namaBarang,
@@ -55,7 +55,7 @@ class Barang {
   }
 
 
-  factory Barang.fromSupabaseMap(Map<String, dynamic> map) {
+  factory Barang.fromMap(Map<String, dynamic> map) {
     final kategoriRelasi = map['kategori'];
     String? namaKategoriDariJoin;
     if (kategoriRelasi is Map) {
