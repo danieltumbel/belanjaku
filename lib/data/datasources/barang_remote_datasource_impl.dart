@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../models/barang.dart';
+import '/Peran_1/models/barang.dart';
 import 'barang_remote_datasource.dart';
 
 class BarangRemoteDataSourceImpl implements BarangRemoteDataSource {
