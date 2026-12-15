@@ -114,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: const Text(
-          'My Grocery List',
+          'Daftar Belanjaan Saya',
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         backgroundColor: AppColors.background,

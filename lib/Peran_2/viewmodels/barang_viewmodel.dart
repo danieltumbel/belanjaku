@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../../data/repositories/barang_repository.dart';
-import '../../models/barang.dart';
+import '/Peran_1/data/repositories/barang_repository.dart';
+import '/Peran_1/models/barang.dart';
 
 class BarangViewModel extends ChangeNotifier {
   final BarangRepository _barangRepository;
