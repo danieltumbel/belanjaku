@@ -18,4 +18,15 @@ void main() {
     expect(vm.sedangMemuat, isFalse);
     expect(dipanggil, 2); // sekali saat mulai memuat, sekali saat selesai
   });
+
+  test('fetchBarangList gagal: gagalMemuat true dan sedangMemuat false', () async {
+    final repo = FakeBarangRepository(shouldThrow: true);
+    final vm = BarangViewModel(repo);
+
+    await vm.fetchBarangList();
+
+    expect(vm.gagalMemuat, isTrue);
+    expect(vm.sedangMemuat, isFalse);
+    expect(vm.kosong, isFalse);
+  });
 }
