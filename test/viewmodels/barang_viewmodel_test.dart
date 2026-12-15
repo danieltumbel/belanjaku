@@ -29,4 +29,15 @@ void main() {
     expect(vm.sedangMemuat, isFalse);
     expect(vm.kosong, isFalse);
   });
+
+  test('fetchBarangList dengan repository kosong: kosong true', () async {
+    final repo = FakeBarangRepository();
+    final vm = BarangViewModel(repo);
+
+    await vm.fetchBarangList();
+
+    expect(vm.kosong, isTrue); // true, karena list kosong, nggak lagi memuat, dan tidak gagal. Ketiga syarat &&-nya terpenuhi
+    expect(vm.gagalMemuat, isFalse); // false, karena getAllBarang() di fake tidak melempar error (shouldThrow default-nya false)
+    expect(vm.barangList, isEmpty); // isEmpty, karena fake-nya dibuat tanpa initialItems
+  });
 }
