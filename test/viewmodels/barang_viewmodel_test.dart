@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:belanjaku/data/repositories/fake_barang_repository.dart';
 import 'package:belanjaku/models/barang.dart';
-import 'package:belanjaku/viewmodels/barang_viewmodel.dart';
+import 'package:belanjaku/Peran_2/viewmodels/barang_viewmodel.dart';
 
 void main() {
   test('fetchBarangList mengisi list dan memberi tahu listener', () async {
