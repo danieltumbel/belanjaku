@@ -88,4 +88,38 @@ class BarangViewModel extends ChangeNotifier {
       return 'Gagal mengubah status barang';
     }
   }
+
+  String? _validasiBarang(Barang barang) {
+    if (barang.namaBarang.trim().isEmpty) {
+      return 'Nama barang tidak boleh kosong';
+    }
+    if (barang.jumlah <= 0) {
+      return 'Jumlah barang harus lebih dari 0';
+    }
+    if (barang.satuan.trim().isEmpty) {
+      return 'Satuan tidak boleh kosong';
+    }
+    return null;
+  }
+
+  Future<String?> editBarang(Barang barang) async {
+    final pesanValidasi = _validasiBarang(barang);
+    if (pesanValidasi != null) {
+      return pesanValidasi;
+    }
+
+    try {
+      final hasil = await _barangRepository.updateBarang(barang);
+      _barangList = _barangList
+          .map((b) => b.idBarang == hasil.idBarang ? hasil : b)
+          .toList();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error edit barang: $e');
+      }
+      return 'Gagal mengubah barang';
+    }
+  }
 }
