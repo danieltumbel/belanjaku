@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'data/datasources/barang_remote_datasource.dart';
+// import 'data/datasources/barang_remote_datasource.dart';
 import 'Peran_1/data/repositories/barang_repository_impl.dart';
 
 Future<void> main() async {
@@ -16,14 +16,13 @@ Future<void> main() async {
 
   // Membuat instance repository dari SupabaseClient untuk diberikan ke ViewModel
   final supabaseClient = Supabase.instance.client;
-  final barangDatasource = BarangRemoteDatasource(supabaseClient);
-  final barangRepository = BarangRepositoryImpl(barangDatasource);
+  final BarangRepository barangRepository = BarangRepositoryImpl(client: supabaseClient);
 
   runApp(MyApp(barangRepository: barangRepository));
 }
 
 class MyApp extends StatelessWidget {
-  final BarangRepositoryImpl barangRepository;
+  final BarangRepository barangRepository;
 
   const MyApp({super.key, required this.barangRepository});
 
