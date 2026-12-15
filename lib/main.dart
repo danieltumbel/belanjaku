@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'data/datasources/barang_remote_datasource.dart';
-import 'data/repositories/barang_repository_impl.dart';
+import 'Peran_1/data/repositories/barang_repository_impl.dart';
 
 Future<void> main() async {
   // Wajib dipanggil sebelum operasi async / plugin native (seperti Supabase)

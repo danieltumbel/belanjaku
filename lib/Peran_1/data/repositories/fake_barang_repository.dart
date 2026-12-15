@@ -1,5 +1,5 @@
 import '../../models/barang.dart';
-import '../repositories/barang_repository.dart';
+import 'barang_repository.dart';
 
 class FakeBarangRepository implements BarangRepository {
   final List<Barang> _items;
