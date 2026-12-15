@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:belanjaku/data/repositories/fake_barang_repository.dart';
+import 'package:belanjaku/Peran_1/data/repositories/fake_barang_repository.dart';
 import 'package:belanjaku/Peran_1/models/barang.dart';
 import 'package:belanjaku/Peran_2/viewmodels/barang_viewmodel.dart';
 
@@ -105,5 +105,40 @@ void main() {
 
     expect(hasil, isNull);
     expect(vm.barangList.first.statusDibeli, isTrue);
+  });
+
+test('editBarang gagal jika jumlah kurang atau sama dengan 0', () async {
+    final repo = FakeBarangRepository(
+      initialItems: const [
+        Barang(idBarang: 1, namaBarang: 'Beras bulog', jumlah: 2, satuan: 'kg'),
+      ],
+    );
+    final vm = BarangViewModel(repo);
+    await vm.fetchBarangList();
+
+    final hasil = await vm.editBarang(
+      const Barang(idBarang: 1, namaBarang: 'Beras bulog', jumlah: 0, satuan: 'kg'),
+    );
+
+    expect(hasil, 'Jumlah barang harus lebih dari 0');
+    expect(vm.barangList.first.jumlah, 2);
+  });
+
+  test('editBarang memperbarui data barang pada list dan repository', () async {
+    final repo = FakeBarangRepository(
+      initialItems: const [
+        Barang(idBarang: 1, namaBarang: 'Beras bulog', jumlah: 2, satuan: 'kg'),
+      ],
+    );
+    final vm = BarangViewModel(repo);
+    await vm.fetchBarangList();
+
+    final hasil = await vm.editBarang(
+      const Barang(idBarang: 1, namaBarang: 'Beras premium', jumlah: 5, satuan: 'kg'),
+    );
+
+    expect(hasil, isNull);
+    expect(vm.barangList.first.namaBarang, 'Beras premium');
+    expect(vm.barangList.first.jumlah, 5);
   });
 }
