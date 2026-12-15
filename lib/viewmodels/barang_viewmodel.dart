@@ -71,4 +71,21 @@ class BarangViewModel extends ChangeNotifier {
       return 'Gagal menambah barang';
     }
   }
+
+  Future<String?> ubahStatusDibeli(Barang barang) async {
+    try {
+      final diperbarui = barang.copyWith(statusDibeli: !barang.statusDibeli);
+      final hasil = await _barangRepository.updateBarang(diperbarui);
+      _barangList = _barangList
+          .map((b) => b.idBarang == hasil.idBarang ? hasil : b)
+          .toList();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error ubah status: $e');
+      }
+      return 'Gagal mengubah status barang';
+    }
+  }
 }
