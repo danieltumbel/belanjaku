@@ -65,7 +65,7 @@ class _MyAppState extends State<MyApp> {
                 viewModel.gagalMemuat ? 'Gagal memuat data barang' : null,
             onRetry: viewModel.fetchBarangList,
             onAdd: (barang) => _tampilkanHasil(viewModel.tambahBarang(barang)),
-            onUpdate: (barang) => _tampilkanHasil(viewModel.ubahBarang(barang)),
+            onUpdate: (barang) => _tampilkanHasil(viewModel.editBarang(barang)),
             onDelete: (id) => _tampilkanHasil(viewModel.hapusBarang(id)),
             onToggle: (barang, status) =>
                 _tampilkanHasil(viewModel.ubahStatusDibeli(barang)),
