@@ -40,4 +40,70 @@ void main() {
     expect(vm.gagalMemuat, isFalse); // false, karena getAllBarang() di fake tidak melempar error (shouldThrow default-nya false)
     expect(vm.barangList, isEmpty); // isEmpty, karena fake-nya dibuat tanpa initialItems
   });
+
+  test('tambahBarang dengan nama kosong ditolak dan list tidak bertambah', () async {
+    final repo = FakeBarangRepository();
+    final vm = BarangViewModel(repo);
+
+    final hasil = await vm.tambahBarang(
+      const Barang(namaBarang: '', jumlah: 1, satuan: 'kg'),
+    );
+
+    expect(hasil, 'Nama barang tidak boleh kosong');
+    expect(vm.barangList, isEmpty);
+  });
+
+  test('tambahBarang berhasil menambahkan barang ke list', () async {
+    final repo = FakeBarangRepository();
+    final vm = BarangViewModel(repo);
+
+    final hasil = await vm.tambahBarang(
+      const Barang(namaBarang: 'Beras bulog', jumlah: 5, satuan: 'kg'),
+    );
+
+    expect(hasil, isNull);
+    expect(vm.barangList.length, 1);
+    expect(vm.barangList.first.namaBarang, 'Beras bulog');
+    expect(vm.barangList.first.idBarang, isNotNull);
+  });
+
+  test('hapusBarang berhasil menghapus barang dari list', () async {
+    final repo = FakeBarangRepository(
+      initialItems: const [
+        Barang(idBarang: 1, namaBarang: 'Beras bulog', jumlah: 2, satuan: 'kg'),
+      ],
+    );
+    final vm = BarangViewModel(repo);
+
+    await vm.fetchBarangList();
+    expect(vm.barangList.length, 1);
+
+    final hasil = await vm.hapusBarang(1);
+    expect(hasil, isNull);
+    expect(vm.barangList, isEmpty);
+    expect(await repo.getAllBarang(), isEmpty);
+  });
+
+  test('ubahStatusDibeli membalik statusDibeli barang', () async {
+    final repo = FakeBarangRepository(
+      initialItems: const [
+        Barang(
+          idBarang: 1,
+          namaBarang: 'Beras bulog',
+          jumlah: 2,
+          satuan: 'kg',
+          statusDibeli: false,
+        ),
+      ],
+    );
+    final vm = BarangViewModel(repo);
+
+    await vm.fetchBarangList();
+    expect(vm.barangList.first.statusDibeli, isFalse);
+
+    final hasil = await vm.ubahStatusDibeli(vm.barangList.first);
+
+    expect(hasil, isNull);
+    expect(vm.barangList.first.statusDibeli, isTrue);
+  });
 }
