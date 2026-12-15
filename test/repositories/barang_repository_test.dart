@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:belanjaku/data/repositories/fake_barang_repository.dart';
-import 'package:belanjaku/models/barang.dart';
+import 'package:belanjaku/Peran_1/data/repositories/fake_barang_repository.dart';
+import 'package:belanjaku/Peran_1/models/barang.dart';
 
 void main() {
   group('Barnag model mapping', () {
