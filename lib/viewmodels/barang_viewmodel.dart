@@ -34,15 +34,41 @@ class BarangViewModel extends ChangeNotifier {
     }
   }
 
-  // void ubah(int idBarang) {
-  //   _perbaruiBarang([
-  //     for (final (i, barang) in _barangList.indexed)
-  //       if (i == idBarang) barang.statusDibeli() else barang,
-  //   ]);
-  // }
+  Future<String?> hapusBarang(int idBarang) async {
+    try {
+      await _barangRepository.deleteBarang(idBarang);
+      _barangList = _barangList.where((b) => b.idBarang != idBarang).toList();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error hapus barang: $e');
+      }
+      return 'Gagal menghapus barang';
+    }
+  }
+  
+  Future<String?> tambahBarang(Barang barang) async {
+    if (barang.namaBarang.trim().isEmpty) {
+      return 'Nama barang tidak boleh kosong';
+    }
+    if (barang.jumlah <= 0) {
+      return 'Jumlah barang harus lebih dari 0';
+    }
+    if (barang.satuan.trim().isEmpty) {
+      return 'Satuan tidak boleh kosong';
+    }
 
-  // void _perbaruiBarang(List<Barang> barang) {
-  //   _barangList = List.unmodifiable(barang);
-  //   notifyListeners();
-  // }
+    try {
+      final baru = await _barangRepository.addBarang(barang);
+      _barangList = [..._barangList, baru];
+      notifyListeners();
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error tambah barang: $e');
+      }
+      return 'Gagal menambah barang';
+    }
+  }
 }
