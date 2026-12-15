@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'Peran_3/views/screens/home_screen.dart';
+
 // import 'data/datasources/barang_remote_datasource.dart';
 import 'Peran_1/data/repositories/barang_repository_impl.dart';
+import 'Peran_1/data/repositories/barang_repository.dart';
 
 Future<void> main() async {
   // Wajib dipanggil sebelum operasi async / plugin native (seperti Supabase)
@@ -16,7 +19,9 @@ Future<void> main() async {
 
   // Membuat instance repository dari SupabaseClient untuk diberikan ke ViewModel
   final supabaseClient = Supabase.instance.client;
-  final BarangRepository barangRepository = BarangRepositoryImpl(client: supabaseClient);
+  final BarangRepository barangRepository = BarangRepositoryImpl(
+    client: supabaseClient,
+  );
 
   runApp(MyApp(barangRepository: barangRepository));
 }
@@ -30,9 +35,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Aplikasi Daftar Belanja',
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Daftar Belanja')),
-        body: const Center(child: Text('Supabase siap digunakan')),
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(
+        barangList: [],
+        isLoading: false,
+        errorMessage: null,
+        onAdd: (barang) async {},
+        onUpdate: (barang) async {},
+        onDelete: (id) async {},
+        onToggle: (barang, status) async {},
       ),
     );
   }
