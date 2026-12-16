@@ -1,4 +1,4 @@
-import '../../models/barang.dart';
+import '/Peran_1/models/barang.dart';
 
 abstract class BarangRemoteDataSource {
   Future<List<Barang>> getAllBarang({int? idDaftar});

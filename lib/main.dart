@@ -1,49 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'Peran_1/data/repositories/barang_repository.dart';
+import 'Peran_1/data/repositories/barang_repository_impl.dart';
+import 'Peran_2/viewmodels/barang_viewmodel.dart';
 import 'Peran_3/views/screens/home_screen.dart';
 
-// import 'data/datasources/barang_remote_datasource.dart';
-import 'Peran_1/data/repositories/barang_repository_impl.dart';
-import 'Peran_1/data/repositories/barang_repository.dart';
-
 Future<void> main() async {
-  // Wajib dipanggil sebelum operasi async / plugin native (seperti Supabase)
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Menginisialisasi instance singleton Supabase sebelum runApp
   await Supabase.initialize(
     url: 'https://lnhpxhufsupsrwxgpxum.supabase.co',
     anonKey: 'sb_publishable_fGKNsUMIbLdBWv48_5acvw_fUHZ42PB',
   );
 
-  // Membuat instance repository dari SupabaseClient untuk diberikan ke ViewModel
-  final supabaseClient = Supabase.instance.client;
   final BarangRepository barangRepository = BarangRepositoryImpl(
-    client: supabaseClient,
+    client: Supabase.instance.client,
   );
 
   runApp(MyApp(barangRepository: barangRepository));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   final BarangRepository barangRepository;
 
   const MyApp({super.key, required this.barangRepository});
 
   @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final BarangViewModel viewModel;
+  final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = BarangViewModel(widget.barangRepository);
+    viewModel.fetchBarangList();
+  }
+
+  // Menampilkan pesan error dari ViewModel (kalau ada) lewat SnackBar.
+  Future<void> _tampilkanHasil(Future<String?> aksi) async {
+    final pesan = await aksi;
+    if (pesan != null) {
+      messengerKey.currentState?.showSnackBar(SnackBar(content: Text(pesan)));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Aplikasi Daftar Belanja',
+      title: 'My Grocery List',
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(
-        barangList: [],
-        isLoading: false,
-        errorMessage: null,
-        onAdd: (barang) async {},
-        onUpdate: (barang) async {},
-        onDelete: (id) async {},
-        onToggle: (barang, status) async {},
+      scaffoldMessengerKey: messengerKey,
+      home: ListenableBuilder(
+        listenable: viewModel,
+        builder: (context, _) {
+          return HomeScreen(
+            barangList: viewModel.barangList,
+            isLoading: viewModel.sedangMemuat,
+            errorMessage:
+                viewModel.gagalMemuat ? 'Gagal memuat data barang' : null,
+            onRetry: viewModel.fetchBarangList,
+            onAdd: (barang) => _tampilkanHasil(viewModel.tambahBarang(barang)),
+            onUpdate: (barang) => _tampilkanHasil(viewModel.editBarang(barang)),
+            onDelete: (id) => _tampilkanHasil(viewModel.hapusBarang(id)),
+            onToggle: (barang, status) =>
+                _tampilkanHasil(viewModel.ubahStatusDibeli(barang)),
+          );
+        },
       ),
     );
   }

@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
 import '/Peran_1/models/barang.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/item_card.dart';
 import '../widgets/empty_view.dart';
+import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
 import 'add_item_screen.dart';
 import 'edit_item_screen.dart';
@@ -16,6 +16,7 @@ class HomeScreen extends StatefulWidget {
   final Future<void> Function(Barang barang) onUpdate;
   final Future<void> Function(int id) onDelete;
   final Future<void> Function(Barang barang, bool status) onToggle;
+  final Future<void> Function()? onRetry;
 
   const HomeScreen({
     super.key,
@@ -26,6 +27,7 @@ class HomeScreen extends StatefulWidget {
     required this.onToggle,
     this.isLoading = false,
     this.errorMessage,
+    this.onRetry,
   });
 
   @override
