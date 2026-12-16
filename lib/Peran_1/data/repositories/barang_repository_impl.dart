@@ -43,6 +43,7 @@ class BarangRepositoryImpl implements BarangRepository {
     final response = await _client
         .from(_tableName)
         .update(barang.toMap(includeId: false))
+          .eq('id_barang', id) 
         .select()
         .single();
     return Barang.fromMap(Map<String, dynamic>.from(response));
